@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './App.css';
+import TourComponents from './ToursInventory';
 
 const App = () => {
   const [activeTab, setActiveTab] = useState('Inventory');
@@ -37,7 +38,7 @@ const App = () => {
       {/* Main Content Area */}
       <main className="main-content">
         <header className="top-nav">
-          <h2>Tour Management ({activeTab})</h2>
+          {/* <h2>Tour Management ({activeTab})</h2> */}
           <div className="user-profile">
             <span className="search-icon">🔍</span>
             <span className="notif">🔔</span>
@@ -46,45 +47,7 @@ const App = () => {
         </header>
 
         <section className="content-card">
-          <div className="card-header">
-            <h3>{activeTab}</h3>
-            <div className="header-actions">
-               <button className="btn-small">↩</button>
-               <button className="btn-primary">{activeTab}</button>
-            </div>
-          </div>
-
-          {/* CRUD Tabs */}
-          <div className="tab-navigation">
-            <span className="tab active">Create/Read</span>
-            <span className="tab">Update</span>
-            <span className="tab">Delete</span>
-          </div>
-
-          {/* Form Content - Example for Inventory */}
-          <div className="form-container">
-            <div className="form-row">
-              <div className="form-group">
-                <label>Destination</label>
-                <input type="text" placeholder="Enter Destination" />
-              </div>
-              <div className="form-group">
-                <label>Price</label>
-                <input type="number" placeholder="Price" />
-              </div>
-            </div>
-
-            <div className="form-group">
-               <label>Duration</label>
-               <div className="duration-row">
-                  <select><option>Days</option></select>
-                  <select><option>Days</option></select>
-                  <select><option>Hours</option></select>
-               </div>
-            </div>
-            
-            <button className="preview-btn">Preview</button>
-          </div>
+          {activeTab === 'Dashboard' && <TourComponents />}
         </section>
       </main>
     </div>

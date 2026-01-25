@@ -1,0 +1,127 @@
+.loading {
+  text-align: center;
+  padding: 20px;
+}
+
+.error {
+  text-align: center;
+  padding: 20px;
+  color: red;
+}
+
+.container {
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.tours-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.tour-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  width: 300px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  background-color: #fff;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.tour-card:hover {
+  transform: scale(1.05);
+}
+
+.tour-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.tour-title {
+  margin: 12px 0;
+  font-size: 1.2em;
+}
+
+.tour-description {
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.tour-price {
+  font-weight: bold;
+  font-size: 1.1em;
+  color: #007bff;
+}
+
+.view-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.2s;
+  margin-top: 12px;
+}
+
+.view-button:hover {
+  background-color: #0056b3;
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+}
+
+/* Style for the rows */
+.details-table tr {
+  border-bottom: 1px solid #ececec;
+}
+
+.details-table tr:last-child {
+  border-bottom: none;
+}
+
+/* Style for the Label Column (Headers) */
+.details-table th {
+  text-align: left;
+  padding: 12px 15px;
+  background-color: #f8f9fa;
+  color: #555;
+  font-weight: 600;
+  width: 35%; /* Fixed width for labels creates a clean vertical line */
+  vertical-align: top;
+}
+
+/* Style for the Data Column */
+.details-table td {
+  padding: 12px 15px;
+  color: #333;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+/* Specific styling for the Price if you want it to stand out */
+.details-table tr:nth-child(3) td {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Hover effect for better readability */
+.details-table tr:hover {
+  background-color: #fcfcfc;
+}
