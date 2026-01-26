@@ -24,6 +24,7 @@ export const fetchToursFailure = (error) => ({
 
 //Syntax - This is a Data Factory. It is used to instantly transform or package data into an object format.
 // () => ({ ... }) is used to return an object literal from an arrow function without needing a return statement or curly braces.
+// under syntax example is () => { return {}} which requires return statement and curly braces.
 export const saveBookingRequest=() =>({
   type: SAVE_BOOKING_REQUEST,
 }
@@ -42,6 +43,7 @@ export const saveBookingFailure = (error) =>({
 );
 
 // Thunk Action Creator for fetching tours
+
 export const fetchTours = () => {
   return async (dispatch) => {
     dispatch(fetchToursRequest());
