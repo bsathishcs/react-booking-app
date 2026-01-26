@@ -125,3 +125,57 @@
 .details-table tr:hover {
   background-color: #fcfcfc;
 }
+
+/* Container for all actions at the bottom of the card */
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  border-top: 1px solid #eee;
+}
+
+/* Style for the number input */
+.slots-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+}
+
+.slots-input:focus {
+  border-color: #007bff;
+}
+
+/* Container to keep buttons in one row */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Base button styles */
+.view-button, .book-button {
+  flex: 1; /* Makes both buttons equal width */
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.view-button {
+  background-color: #6c757d;
+  color: white;
+}
+
+.book-button {
+  background-color: #28a745;
+  color: white;
+}
+
+.view-button:hover { background-color: #5a6268; }
+.book-button:hover { background-color: #218838; }

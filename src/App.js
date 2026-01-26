@@ -38,7 +38,7 @@ const App = () => {
       {/* Main Content Area */}
       <main className="main-content">
         <header className="top-nav">
-          {/* <h2>Tour Management ({activeTab})</h2> */}
+          <h2>{activeTab}</h2>
           <div className="user-profile">
             <span className="search-icon">🔍</span>
             <span className="notif">🔔</span>

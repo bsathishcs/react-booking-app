@@ -2,6 +2,9 @@ import {
   FETCH_TOURS_REQUEST,
   FETCH_TOURS_SUCCESS,
   FETCH_TOURS_FAILURE,
+  SAVE_BOOKING_REQUEST,
+  SAVE_BOOKING_SUCCESS,
+  SAVE_BOOKING_FAILURE,
 } from './actions';
 
 const initialState = {
@@ -32,8 +35,34 @@ const toursReducer = (state = initialState, action) => {
         tours: [],
         error: action.payload,
       };
+
+    case SAVE_BOOKING_REQUEST:
+      return {
+        ...state,
+        loading:true,
+        error:null,
+        // You can add loading state for booking if needed
+      };
+
+      case SAVE_BOOKING_SUCCESS:
+      return {
+        ...state,
+        loading:false,
+        error:null,
+        // You can handle success state for booking if needed
+      };
+
+      case SAVE_BOOKING_FAILURE:
+      return {
+        ...state,
+        loading:false,
+        error:action.payload,
+        // You can handle failure state for booking if needed
+      };
+
     default:
-      return state;
+      return state; 
+
   }
 };
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { fetchTours } from "./actions";
+import { fetchTours,saveBooking } from "./actions";
 import { Model } from '../Components/Model';
 import './TourComponents.css';
 import Table from "../Components/Table";
@@ -10,7 +10,13 @@ function TourComponents() {
   const { tours, loading, error } = useSelector(state => state.tours);
   const [showModal, setShowModal] = useState(false);
   const [selectedTour, setSelectedTour] = useState(null);
+  const [numberOfPeople, setNumberOfPeople] = useState(1);
 
+  // Use Effect to sync data on component load, similar to componentDidMount. 
+  // it should not used for every state change and props change.
+  //Onclick event should not be used for data fetching.
+  // [] - empty dependency array ensures this runs only once after initial render.
+  //[value] - dependency array with value ensures this runs whenever 'value' changes.
   useEffect(() => {
     dispatch(fetchTours());
   }, []);
@@ -23,10 +29,25 @@ function TourComponents() {
     return <div className="error">Error: {error}</div>;
   }
 
+//Syntax - Currying function to handle onClick with parameters.
+//syntax used here is () => () => {} , it keep the function ready to be called on event trigger. it wil not call immediately during render.
 const openModalView = (tour) => () => {
     setSelectedTour(tour);
     setShowModal(true);
   };
+
+  //instead of using the tour parmeter, we can deconstructure it directly in the function signature.
+  // example:  const bookTour = ({id, title, price}) => () => {} this way we can directly access id,title,price without using tour.id,tour.title etc.
+const bookTour = (tour) => () => {
+   // alert(`Booking tour: ${tour.title}, Persons: ${numberOfPeople}`);
+    const  totalPrice = tour.price * numberOfPeople;
+    //alert(`Total Price: INR ${TotalPrice}`);
+    const userId = 1; // Hardcoded user for testing
+    const tourId = tour.id;
+    const bookingDetails = {...tour,numberOfPeople,totalPrice,userId,tourId};
+    //alert(JSON.stringify(bookingDetails));
+    dispatch(saveBooking(bookingDetails));
+  }
 
   return (
     <div className="container">
@@ -38,7 +59,26 @@ const openModalView = (tour) => () => {
             <h2 className="tour-title">{tour.title}</h2>
             <p className="tour-description">{tour.description}</p>
             <p className="tour-price"> INR : {tour.price}</p>
-            <button className="view-button" onClick={openModalView(tour)}>View Details</button>
+            {/* <button className="view-button" onClick={openModalView(tour)}>View</button>
+            <button className="view-button" style={{marginRight:"80px"}} onClick={bookTour(tour)}>Book Now</button>
+            <textbox className="slots-input" placeholder="Enter Number of person"></textbox> */}
+            <div className="card-actions">
+            <input 
+              type="number" 
+              className="slots-input" 
+              placeholder="Persons" 
+              min="1"
+              onChange={() => {setNumberOfPeople(event.target.value)}}
+            />
+            <div className="button-group">
+              <button className="view-button" onClick={() => openModalView(tour)}>
+                View
+              </button>
+              <button className="book-button" onClick={bookTour(tour)}>
+                Book Now
+              </button>
+            </div>
+          </div>
           </div>
         ))}
       </div>
@@ -89,8 +129,6 @@ const openModalView = (tour) => () => {
         <th>Available Slots</th>
         <td>{selectedTour.availableSlots}</td> 
       </tr>
-      
-
       </tbody>
   </table>
 </div>
